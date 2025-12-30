@@ -108,8 +108,38 @@ cat > /etc/logrotate.d/vault-audit <<'EOF'
 }
 EOF
 
-# setting hourly has no effect unless logrotate actually runs hourly using cron
-mv /etc/cron.daily/logrotate /etc/cron.hourly/
+# check if logrotate hourly cron job already exists; if not, try to make cron run hourly or fall back to a systemd timer
+if [ -f /etc/cron.hourly/logrotate ]; then
+  echo "Logrotate hourly cron job already exists, skipping setup"
+elif [ -f /etc/cron.daily/logrotate ]; then
+  echo "Moving logrotate from cron.daily to cron.hourly"
+  mv /etc/cron.daily/logrotate /etc/cron.hourly/
+  chmod +x /etc/cron.hourly/logrotate
+else
+  echo "Configuring systemd timer for hourly logrotate"
+  cat > /etc/systemd/system/logrotate-hourly.service <<'EOF'
+[Unit]
+Description=Logrotate Hourly Service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/logrotate /etc/logrotate.conf
+EOF
+
+  cat > /etc/systemd/system/logrotate-hourly.timer <<'EOF'
+[Unit]
+Description=Run logrotate hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+  systemctl daemon-reload
+  systemctl enable --now logrotate-hourly.timer
+fi
 
 #--------------------------------------------------------------------
 # Generate Vault's TLS certificate and key

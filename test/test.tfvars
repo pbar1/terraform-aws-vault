@@ -5,13 +5,13 @@ name = "vault"
 vault_version = "1.5.0"
 
 # replace
-ssh_key_name = ""
+ssh_key_name = "sbx"
 
 # replace
-vpc_id = ""
+vpc_id = "vpc-1232af69"
 
 # replace
-subnet_ids = []
+subnet_ids = ["subnet-cdaf9590"]
 
 # replace
 zone_id = ""
@@ -25,4 +25,4 @@ ssm_path_sumologic_access_key = "/terratest/sumologic_access_key"
 enable_termination_protection = false
 
 # replace
-certificate_arn = ""
+certificate_arn = "arn:aws:acm:us-east-1:323362167824:certificate/92c75e4b-0cfc-4305-9d74-36e6326b31ca"
