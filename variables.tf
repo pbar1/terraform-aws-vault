@@ -99,22 +99,22 @@ variable "enable_termination_protection" {
 }
 
 variable "dynamodb_write_capacity" {
-  description = "Write capacity for Vault's DynamoDB storgage backend"
+  description = "Write capacity for Vault's DynamoDB storage backend"
   default     = 5
 }
 
 variable "dynamodb_read_capacity" {
-  description = "Read capacity for Vault's DynamoDB storgage backend"
+  description = "Read capacity for Vault's DynamoDB storage backend"
   default     = 5
 }
 
 variable "dynamodb_write_capacity_max" {
-  description = "Max write capacity for Vault's DynamoDB storgage backend"
+  description = "Max write capacity for Vault's DynamoDB storage backend"
   default     = 20
 }
 
 variable "dynamodb_read_capacity_max" {
-  description = "Max read capacity for Vault's DynamoDB storgage backend"
+  description = "Max read capacity for Vault's DynamoDB storage backend"
   default     = 20
 }
 
